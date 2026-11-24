@@ -182,3 +182,6 @@ h2{margin:0;font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.02em
 
 .sheet,.sh-b{min-width:0}.hero-r{min-width:0}
 @media (max-width:480px){.tabs button{padding:9px 8px;font-size:12.5px}.tabs{padding:10px 8px 0}}
+
+.out.one{grid-template-columns:1fr;margin-bottom:10px}
+.out i{font-style:normal}

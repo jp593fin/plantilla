@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261123c">
 </head>
 <body>
 <header class="top">
@@ -55,11 +55,6 @@
 <table class="alloc"><thead><tr><th>Área · ETF</th><th>%</th><th>Cada mes</th><th>Hoy</th></tr></thead>
 <tbody id="alloc"></tbody>
 <tfoot><tr><td>Total</td><td id="t-pct"></td><td id="t-m"></td><td id="t-i"></td></tr></tfoot></table>
-<div class="out">
-<div><span>Total aportado</span><b id="o-ap"></b></div>
-<div><span>Valor proyectado</span><b id="o-vp"></b></div>
-<div><span>Ganancia proyectada</span><b id="o-g"></b></div>
-</div>
 <div class="fine" id="o-cost"></div>
 </div>
 
@@ -75,6 +70,7 @@
 </div>
 
 <div class="sh-b" data-p="proy" hidden>
+<div class="out one"><div><span>Total aportado en <i id="p-yr2"></i> años</span><b id="o-ap"></b></div></div>
 <table class="alloc"><thead><tr><th>Escenario</th><th>Retorno</th><th>Valor al año <span id="p-yr"></span></th></tr></thead>
 <tbody>
 <tr><td>Conservador</td><td id="p-r1"></td><td id="p-v1"></td></tr>
@@ -157,7 +153,7 @@
 </div>
 </footer>
 
-<script src="form.js"></script>
-<script src="sheet.js"></script>
+<script src="form.js?v=20261123c"></script>
+<script src="sheet.js?v=20261123c"></script>
 </body>
 </html>

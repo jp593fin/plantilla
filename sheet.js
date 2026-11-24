@@ -29,11 +29,11 @@
     }
     $('alloc').innerHTML = rows;
     $('t-pct').textContent = '100%'; $('t-m').textContent = money(ap); $('t-i').textContent = money(cap);
-    var aport = cap + ap * 12 * yr, vp = fv(r, yr, ap, cap);
-    $('o-ap').textContent = money(aport); $('o-vp').textContent = money(vp); $('o-g').textContent = money(vp - aport);
-    $('o-cost').textContent = 'Costo anual ponderado de tu perfil: ' + (P.cost * 100).toFixed(2) + '%. Proyección con aportes al final de cada mes y retorno constante; no incluye impuestos ni comisiones.';
+    var aport = cap + ap * 12 * yr;
+    $('o-ap').textContent = money(aport);
+    $('o-cost').textContent = 'Costo anual ponderado de tu perfil: ' + (P.cost * 100).toFixed(2) + '%. El perfil define el reparto y el costo; la proyección está en la pestaña Proyección.';
     var rs = [r - 0.03, r, r + 0.03];
-    $('p-yr').textContent = yr;
+    $('p-yr').textContent = yr; $('p-yr2').textContent = yr;
     for (i = 0; i < 3; i++) { $('p-r' + (i + 1)).textContent = (rs[i] * 100).toFixed(1) + '%'; $('p-v' + (i + 1)).textContent = money(fv(rs[i], yr, ap, cap)); }
   }
   var inputs = document.querySelectorAll('#sheet input');
