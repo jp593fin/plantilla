@@ -41,20 +41,60 @@
 </div>
 
 <div class="hero-r">
-<div class="sheet" aria-hidden="true">
-<div class="tabs"><span class="on">Mi Plan</span><span>Perfiles</span><span>Proyección</span><span>Rebalanceo</span></div>
-<div class="sh-b">
-<div><div class="lbl">Tu perfil</div><div class="chips" style="margin-top:8px"><span>Conservador</span><span class="on">Moderado</span><span>Agresivo</span></div></div>
-<div><div class="lbl">Aporte mensual</div><div class="field" style="margin-top:8px"><span>$</span><span>tu monto</span></div></div>
-<div><div class="lbl">Tu portafolio</div>
-<div class="areas" style="margin-top:8px">
-<div class="area"><i></i><div><b>Base</b><span>El núcleo del portafolio</span></div></div>
-<div class="area"><i></i><div><b>Motor de Crecimiento</b><span>La parte que busca crecer más</span></div></div>
-<div class="area"><i></i><div><b>Ingreso y Estabilidad</b><span>Dividendos y menor volatilidad</span></div></div>
-</div></div>
+<div class="sheet" id="sheet">
+<div class="tabs" role="tablist"><button class="on" data-t="plan" role="tab">Mi Plan</button><button data-t="perf" role="tab">Perfiles</button><button data-t="proy" role="tab">Proyección</button><button data-t="reb" role="tab">Rebalanceo</button></div>
+
+<div class="sh-b" data-p="plan">
+<div class="chips" id="chips"><button data-pf="Conservador">Conservador</button><button data-pf="Moderado" class="on">Moderado</button><button data-pf="Agresivo">Agresivo</button></div>
+<div class="inputs">
+<label><span>Capital inicial</span><div class="f"><i>$</i><input id="i-cap" type="number" min="0" step="100" value="1000" inputmode="numeric"></div></label>
+<label><span>Aporte mensual</span><div class="f"><i>$</i><input id="i-ap" type="number" min="0" step="50" value="300" inputmode="numeric"></div></label>
+<label><span>Años (1 a 30)</span><div class="f"><input id="i-yr" type="number" min="1" max="30" step="1" value="20" inputmode="numeric"></div></label>
+<label><span>Retorno anual (supuesto)</span><div class="f"><input id="i-rt" type="number" min="0" max="30" step="0.5" value="7" inputmode="decimal"><i>%</i></div></label>
+</div>
+<table class="alloc"><thead><tr><th>Área · ETF</th><th>%</th><th>Cada mes</th><th>Hoy</th></tr></thead>
+<tbody id="alloc"></tbody>
+<tfoot><tr><td>Total</td><td id="t-pct"></td><td id="t-m"></td><td id="t-i"></td></tr></tfoot></table>
+<div class="out">
+<div><span>Total aportado</span><b id="o-ap"></b></div>
+<div><span>Valor proyectado</span><b id="o-vp"></b></div>
+<div><span>Ganancia proyectada</span><b id="o-g"></b></div>
+</div>
+<div class="fine" id="o-cost"></div>
+</div>
+
+<div class="sh-b" data-p="perf" hidden>
+<table class="alloc"><thead><tr><th>Área · ETF</th><th>Conserv.</th><th>Moder.</th><th>Agres.</th></tr></thead>
+<tbody>
+<tr><td><b>Base</b> · VOO<small>Núcleo: las 500 mayores empresas de EE.UU.</small></td><td>75%</td><td>60%</td><td>50%</td></tr>
+<tr><td><b>Motor de Crecimiento</b> · QQQM<small>Más potencial de crecimiento y más volatilidad</small></td><td>10%</td><td>25%</td><td>40%</td></tr>
+<tr><td><b>Ingreso y Estabilidad</b> · SCHD<small>Calidad y dividendos; amortigua las caídas</small></td><td>15%</td><td>15%</td><td>10%</td></tr>
+</tbody>
+<tfoot><tr><td>Costo anual ponderado</td><td>0.05%</td><td>0.06%</td><td>0.08%</td></tr></tfoot></table>
+<div class="fine">Los porcentajes se pueden editar en la plantilla.</div>
+</div>
+
+<div class="sh-b" data-p="proy" hidden>
+<table class="alloc"><thead><tr><th>Escenario</th><th>Retorno</th><th>Valor al año <span id="p-yr"></span></th></tr></thead>
+<tbody>
+<tr><td>Conservador</td><td id="p-r1"></td><td id="p-v1"></td></tr>
+<tr><td><b>Base</b></td><td id="p-r2"></td><td id="p-v2"></td></tr>
+<tr><td>Optimista</td><td id="p-r3"></td><td id="p-v3"></td></tr>
+</tbody></table>
+<div class="fine">Con los datos de «Mi Plan». Aportes al final de cada mes y retorno constante; no incluye impuestos ni comisiones. La realidad varía cada año.</div>
+</div>
+
+<div class="sh-b" data-p="reb" hidden>
+<div class="fine" style="margin:0">Ejemplo: perfil Moderado, aporte nuevo de $300. Escribes cuánto vale hoy cada fondo y la hoja reparte tu aporte hacia lo que está por debajo del objetivo, sin vender nada.</div>
+<table class="alloc"><thead><tr><th>ETF</th><th>Hoy</th><th>Objetivo</th><th>Comprar</th></tr></thead>
+<tbody>
+<tr><td>VOO<small>Por encima: no le sumes por ahora</small></td><td>75%</td><td>60%</td><td>$0</td></tr>
+<tr><td>QQQM<small>Por debajo: dirige aquí tus aportes</small></td><td>17.5%</td><td>25%</td><td>$161</td></tr>
+<tr><td>SCHD<small>Por debajo: dirige aquí tus aportes</small></td><td>7.5%</td><td>15%</td><td>$139</td></tr>
+</tbody></table>
 </div>
 </div>
-<div class="cap">Vista ilustrativa de la plantilla.</div>
+<div class="cap">Así funciona la hoja «Mi Plan» con los valores de ejemplo de la plantilla. Prueba otros números. El retorno es un supuesto ilustrativo, no una promesa.</div>
 </div>
 </div>
 </section>
@@ -118,5 +158,6 @@
 </footer>
 
 <script src="form.js"></script>
+<script src="sheet.js"></script>
 </body>
 </html>
