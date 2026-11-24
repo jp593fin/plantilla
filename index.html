@@ -1,86 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plantilla gratis: arma tu portafolio de 3 ETFs | Juan Votruba</title>
+<title>Plantilla gratis: arma tu portafolio de 3 ETFs · Juan Votruba</title>
 <meta name="description" content="Plantilla gratis en Excel: elige tu perfil, ve cuánto comprar de cada ETF y cómo rebalancear.">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Plantilla gratis: arma tu portafolio de 3 ETFs">
 <meta property="og:description" content="Excel gratis: elige tu perfil, ve cuánto comprar de cada ETF y cómo rebalancear.">
-<meta property="og:type" content="website">
-<style>
-  :root { --dark:#1A1A1A; --yellow:#F5C518; --cream:#ECEAE6; --ink:#262626; --muted:#5f5f5f; }
-  * { box-sizing:border-box; }
-  html { -webkit-text-size-adjust:100%; }
-  body { margin:0; background:var(--cream); color:var(--ink);
-         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
-  .bar { background:var(--dark); padding:18px 20px; text-align:center; }
-  .brand { font-weight:800; letter-spacing:.14em; color:#fff; font-size:15px; }
-  .brand b { color:var(--yellow); }
-  .sub { color:#bebab2; font-size:10px; letter-spacing:.2em; margin-top:4px; }
-  main { max-width:920px; margin:0 auto; padding:28px 16px 40px; }
-  .eyebrow { text-align:center; font-size:12px; font-weight:700; letter-spacing:.16em; color:#7F6000; margin:6px 0 14px; }
-  .form-wrap { max-width:880px; margin:0 auto; display:flex; justify-content:center; }
-  .form-wrap > * { margin-left:auto !important; margin-right:auto !important; max-width:100%; }
-  .note { max-width:880px; margin:14px auto 0; text-align:center; font-size:14px; color:var(--muted); }
-  h2 { font-size:22px; margin:44px 0 16px; text-align:center; }
-  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
-  .card { background:#fff; border-radius:12px; padding:18px 18px 16px; border-top:4px solid var(--yellow); box-shadow:0 2px 10px rgba(26,26,26,.06); }
-  .card h3 { margin:0 0 6px; font-size:16px; }
-  .card p { margin:0; font-size:14.5px; color:var(--muted); }
-  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; counter-reset:s; }
-  .step { background:#fff; border-radius:12px; padding:18px; text-align:center; font-size:15px; }
-  .step::before { counter-increment:s; content:counter(s); display:block; width:34px; height:34px; line-height:34px; margin:0 auto 10px;
-                  border-radius:50%; background:var(--dark); color:var(--yellow); font-weight:800; }
-  .about { background:var(--dark); color:#eee; border-radius:14px; padding:26px 24px; margin-top:44px; }
-  .about h2 { margin:0 0 10px; text-align:left; color:#fff; font-size:20px; }
-  .about p { margin:0 0 10px; color:#d4d0c8; font-size:15.5px; }
-  .about a { color:var(--yellow); font-weight:700; }
-  footer { max-width:920px; margin:0 auto; padding:0 16px 36px; font-size:12px; color:#6e6e6e; text-align:center; }
-  @media (max-width:640px){
-    .grid, .steps { grid-template-columns:1fr; }
-    h2 { font-size:20px; margin-top:34px; }
-  }
-</style>
+<meta property="og:url" content="https://plantilla.juanvotruba.com/">
+<meta property="og:image" content="https://plantilla.juanvotruba.com/avatar.png">
+<link rel="icon" href="avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="bar">
-    <div class="brand">JUAN <b>VOTRUBA</b></div>
-    <div class="sub">INVERSIONES</div>
-  </div>
+<header class="top">
+<div class="wrap">
+<div class="avatar"><img src="avatar.png" alt="Juan Votruba" width="96" height="96"></div>
+<div class="bar"></div>
+<div class="brand"><b>Juan Votruba</b><span>Inversiones y libertad financiera</span><i>Plantilla de 3 ETFs</i></div>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="hero-l">
+<div class="eyebrow">Plantilla gratis en Excel</div>
+<h1>Arma tu portafolio de 3 ETFs en 5 minutos.</h1>
+<p class="lead">Elige tu perfil, escribe tu aporte mensual y mira cuánto va a cada fondo y cómo rebalancear, sin vender.</p>
+<form class="signup" data-kit action="https://app.kit.com/forms/10194092/subscriptions" method="post">
+<label class="sr" for="email-hero">Tu email</label>
+<input id="email-hero" type="email" name="email_address" placeholder="tu@email.com" autocomplete="email" required>
+<button type="submit">Quiero la plantilla</button>
+</form>
+<p class="msg" role="status" aria-live="polite"></p>
+<div class="micro">Gratis. Te llegará un correo para confirmar y descargar el Excel. Además, cada lunes recibes un correo corto con cifras con fuente. Cancela cuando quieras.</div>
+</div>
 
-  <main>
-    <div class="eyebrow">PLANTILLA GRATIS EN EXCEL</div>
+<div class="hero-r">
+<div class="sheet" aria-hidden="true">
+<div class="tabs"><span class="on">Mi Plan</span><span>Perfiles</span><span>Proyección</span><span>Rebalanceo</span></div>
+<div class="sh-b">
+<div><div class="lbl">Tu perfil</div><div class="chips" style="margin-top:8px"><span>Conservador</span><span class="on">Moderado</span><span>Agresivo</span></div></div>
+<div><div class="lbl">Aporte mensual</div><div class="field" style="margin-top:8px"><span>$</span><span>tu monto</span></div></div>
+<div><div class="lbl">Tu portafolio</div>
+<div class="areas" style="margin-top:8px">
+<div class="area"><i></i><div><b>Base</b><span>El núcleo del portafolio</span></div></div>
+<div class="area"><i></i><div><b>Motor de Crecimiento</b><span>La parte que busca crecer más</span></div></div>
+<div class="area"><i></i><div><b>Ingreso y Estabilidad</b><span>Dividendos y menor volatilidad</span></div></div>
+</div></div>
+</div>
+</div>
+<div class="cap">Vista ilustrativa de la plantilla.</div>
+</div>
+</div>
+</section>
 
-    <div class="form-wrap">
-      <script async data-uid="8dafc6d87b" src="https://juan-votruba.kit.com/8dafc6d87b/index.js"></script>
-    </div>
-    <p class="note">Además de la plantilla, cada lunes te envío un correo corto con cifras con fuente. Cancela cuando quieras.</p>
+<section class="band-c">
+<div class="wrap">
+<h2>Qué incluye</h2>
+<div class="cards two">
+<div class="cardx"><small>01</small><h3>Mi Plan</h3><p>Elige tu perfil (conservador, moderado o agresivo), escribe tu aporte mensual y mira cuánto va a cada fondo.</p></div>
+<div class="cardx"><small>02</small><h3>Perfiles</h3><p>Las tres áreas del portafolio, Base, Motor de Crecimiento e Ingreso y Estabilidad, con sus porcentajes y costos.</p></div>
+<div class="cardx"><small>03</small><h3>Proyección</h3><p>Tres escenarios de retorno año por año, con gráfico, para ver el efecto de aportar de forma constante.</p></div>
+<div class="cardx"><small>04</small><h3>Rebalanceo</h3><p>Escribe cuánto vale hoy cada fondo y te dice a cuál dirigir tu próximo aporte, sin necesidad de vender.</p></div>
+</div>
+</div>
+</section>
 
-    <h2>Qué incluye</h2>
-    <div class="grid">
-      <div class="card"><h3>Mi Plan</h3><p>Elige tu perfil (conservador, moderado o agresivo), escribe tu aporte mensual y mira cuánto va a cada fondo.</p></div>
-      <div class="card"><h3>Perfiles</h3><p>Las tres áreas del portafolio, Base, Motor de Crecimiento e Ingreso y Estabilidad, con sus porcentajes y costos.</p></div>
-      <div class="card"><h3>Proyección</h3><p>Tres escenarios de retorno año por año, con gráfico, para ver el efecto de aportar de forma constante.</p></div>
-      <div class="card"><h3>Rebalanceo</h3><p>Escribe cuánto vale hoy cada fondo y te dice a cuál dirigir tu próximo aporte, sin necesidad de vender.</p></div>
-    </div>
+<section class="band-c" style="background:#fff">
+<div class="wrap" style="padding-top:72px;padding-bottom:72px">
+<h2>Cómo la recibes</h2>
+<div class="cards">
+<div class="cardx" style="background:var(--cream)"><small>01</small><p>Escribe tu correo en el formulario.</p></div>
+<div class="cardx" style="background:var(--cream)"><small>02</small><p>Abre el correo y pulsa el botón para confirmar.</p></div>
+<div class="cardx" style="background:var(--cream)"><small>03</small><p>Descarga el Excel y empieza por la hoja «Mi Plan».</p></div>
+</div>
+</div>
+</section>
 
-    <h2>Cómo la recibes</h2>
-    <div class="steps">
-      <div class="step">Escribe tu correo en el formulario</div>
-      <div class="step">Abre el correo y pulsa el botón para confirmar</div>
-      <div class="step">Descarga el Excel y empieza por la hoja «Mi Plan»</div>
-    </div>
+<section class="about">
+<div class="wrap">
+<div class="avatar"><img src="avatar.png" alt="Juan Votruba" width="260" height="260" loading="lazy"></div>
+<div class="about-t">
+<div class="eyebrow">Quién la hizo</div>
+<h2>Soy Juan. Invierto con mi propio dinero y te cuento qué hago.</h2>
+<p>Comparto en mi canal lo que aprendo, con datos verificados y sin promesas.</p>
+<p>¿Prefieres un plan armado para tu caso? <a href="https://mentoria.juanvotruba.com">Conoce la mentoría 1:1</a>.</p>
+</div>
+</div>
+</section>
 
-    <div class="about">
-      <h2>Quién la hizo</h2>
-      <p>Soy Juan. Invierto activamente con mi propio dinero y comparto en mi canal lo que aprendo, con datos verificados y sin promesas.</p>
-      <p>¿Prefieres un plan armado para tu caso? <a href="https://mentoria.juanvotruba.com">Conoce la mentoría 1:1</a>.</p>
-    </div>
-  </main>
+<section class="cta">
+<div class="wrap">
+<h2>Tu plan, en un Excel.</h2>
+<p>Gratis. Al confirmar tu correo descargas la plantilla. Cancela cuando quieras.</p>
+<form class="signup" data-kit action="https://app.kit.com/forms/10194092/subscriptions" method="post">
+<label class="sr" for="email-cta">Tu email</label>
+<input id="email-cta" type="email" name="email_address" placeholder="tu@email.com" autocomplete="email" required>
+<button type="submit">Quiero la plantilla</button>
+</form>
+<p class="msg" role="status" aria-live="polite"></p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div class="l">
+<div>© 2026 Juan Votruba · <a href="privacidad.html">Política de privacidad</a></div>
+<div>Contenido educativo e informativo. No es asesoría financiera personalizada, legal ni tributaria. Los retornos de la plantilla son supuestos ilustrativos, no promesas; los resultados pasados no garantizan resultados futuros. Los impuestos y el acceso a cada fondo dependen de tu país y de tu broker. Invertir implica riesgo, incluida la pérdida del capital.</div>
+</div>
+<div class="tag">LIBERTAD FINANCIERA.<br><span>SIN EXCUSAS.</span></div>
+</div>
+</footer>
 
-  <footer>
-    Material educativo, no es asesoría financiera personalizada. Los retornos de la plantilla son supuestos ilustrativos, no promesas; los resultados pasados no garantizan resultados futuros. Los impuestos y el acceso a cada fondo dependen de tu país y de tu broker.
-  </footer>
+<script src="form.js"></script>
 </body>
 </html>
