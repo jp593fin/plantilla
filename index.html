@@ -14,12 +14,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261214">
+<link rel="stylesheet" href="styles.css?v=20261214b">
 <script>
 /* Al recargar, la pagina vuelve al inicio */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (function(){var n=performance.getEntriesByType('navigation')[0];
 if(n&&n.type==='reload'&&location.hash)history.replaceState(null,'',location.pathname+location.search);})();
+addEventListener('pageshow',function(){var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload')scrollTo({top:0,behavior:'instant'});});
 </script>
 </head>
 <body>
@@ -139,14 +140,19 @@ if(n&&n.type==='reload'&&location.hash)history.replaceState(null,'',location.pat
 
 <section class="cta">
 <div class="wrap">
+<div class="cta-t">
 <h2>Tu plan, en un Excel.</h2>
-<p>Gratis. Al confirmar tu correo descargas la plantilla. Cancela cuando quieras.</p>
+<p>Gratis. Al confirmar tu correo descargas la plantilla.</p>
+</div>
+<div class="cta-f">
 <form class="signup" data-kit action="https://app.kit.com/forms/10194092/subscriptions" method="post">
 <label class="sr" for="email-cta">Tu email</label>
 <input id="email-cta" type="email" name="email_address" placeholder="tu@email.com" autocomplete="email" required>
 <button type="submit">Quiero la plantilla</button>
 </form>
 <p class="msg" role="status" aria-live="polite"></p>
+<p>Sin compromiso. Cancela cuando quieras.</p>
+</div>
 </div>
 </section>
 </main>
