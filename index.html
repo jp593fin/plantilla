@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261214b">
+<link rel="stylesheet" href="styles.css?v=20261214c">
 <script>
 /* Al recargar, la pagina vuelve al inicio */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -47,10 +47,18 @@ addEventListener('pageshow',function(){var n=performance.getEntriesByType('navig
 <div class="micro">Gratis. Te llegará un correo para confirmar y descargar el Excel. Además, cada lunes recibes un correo corto con cifras con fuente. Cancela cuando quieras.</div>
 </div>
 
+<ul class="incl">
+<li><small>01</small><b>Mi Plan</b><span>Elige tu perfil y mira cuánto va a cada fondo cada mes.</span></li>
+<li><small>02</small><b>Perfiles</b><span>Conservador, moderado y agresivo, con porcentajes y costos.</span></li>
+<li><small>03</small><b>Proyección</b><span>Tres escenarios año por año, con gráfico.</span></li>
+<li><small>04</small><b>Rebalanceo</b><span>A qué fondo dirigir tu próximo aporte, sin vender.</span></li>
+</ul>
+
 <div class="hero-r">
 <div class="sheet" id="sheet">
 <div class="tabs" role="tablist"><button class="on" data-t="plan" role="tab">Mi Plan</button><button data-t="perf" role="tab">Perfiles</button><button data-t="proy" role="tab">Proyección</button><button data-t="reb" role="tab">Rebalanceo</button></div>
 
+<div class="panes">
 <div class="sh-b" data-p="plan">
 <div class="chips" id="chips"><button data-pf="Conservador">Conservador</button><button data-pf="Moderado" class="on">Moderado</button><button data-pf="Agresivo">Agresivo</button></div>
 <p class="tt">¿No sabes cuál elegir? <button type="button" data-test-open>Haz el test (2 min)</button></p>
@@ -98,30 +106,19 @@ addEventListener('pageshow',function(){var n=performance.getEntriesByType('navig
 </tbody></table>
 </div>
 </div>
-<div class="cap">Así funciona la hoja «Mi Plan» con los valores de ejemplo de la plantilla. Prueba otros números. El retorno es un supuesto ilustrativo, no una promesa.</div>
+<div class="cap">Ejemplo interactivo de la hoja «Mi Plan». El retorno es un supuesto ilustrativo, no una promesa.</div>
+</div>
 </div>
 </div>
 </section>
 
-<section class="band-c">
+<section class="band-c how">
 <div class="wrap">
-<h2>Qué incluye</h2>
-<div class="cards two">
-<div class="cardx"><small>01</small><h3>Mi Plan</h3><p>Elige tu perfil (conservador, moderado o agresivo), escribe tu aporte mensual y mira cuánto va a cada fondo.</p></div>
-<div class="cardx"><small>02</small><h3>Perfiles</h3><p>Las tres áreas del portafolio, Base, Motor de Crecimiento e Ingreso y Estabilidad, con sus porcentajes y costos.</p></div>
-<div class="cardx"><small>03</small><h3>Proyección</h3><p>Tres escenarios de retorno año por año, con gráfico, para ver el efecto de aportar de forma constante.</p></div>
-<div class="cardx"><small>04</small><h3>Rebalanceo</h3><p>Escribe cuánto vale hoy cada fondo y te dice a cuál dirigir tu próximo aporte, sin necesidad de vender.</p></div>
-</div>
-</div>
-</section>
-
-<section class="band-c" style="background:#fff">
-<div class="wrap" style="padding-top:72px;padding-bottom:72px">
 <h2>Cómo la recibes</h2>
 <div class="cards">
-<div class="cardx" style="background:var(--cream)"><small>01</small><p>Escribe tu correo en el formulario.</p></div>
-<div class="cardx" style="background:var(--cream)"><small>02</small><p>Abre el correo y pulsa el botón para confirmar.</p></div>
-<div class="cardx" style="background:var(--cream)"><small>03</small><p>Descarga el Excel y empieza por la hoja «Mi Plan».</p></div>
+<div class="cardx"><small>01</small><p>Escribe tu correo en el formulario.</p></div>
+<div class="cardx"><small>02</small><p>Abre el correo y pulsa el botón para confirmar.</p></div>
+<div class="cardx"><small>03</small><p>Descarga el Excel y empieza por la hoja «Mi Plan».</p></div>
 </div>
 </div>
 </section>

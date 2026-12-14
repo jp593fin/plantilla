@@ -253,3 +253,31 @@ h2{margin:0;font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.02em
 
 @media (max-width:860px){.cta .wrap{flex-direction:column;align-items:stretch;gap:24px;padding-top:48px;padding-bottom:48px}.cta-t,.cta-f{flex:0 0 auto}.cta h2{font-size:34px}.cta p{font-size:16px}}
 .about .wrap{padding-top:8px}.band-c[style] .wrap{padding-top:48px!important;padding-bottom:32px!important}
+
+/* Hero 2026-12-14: dos columnas alineadas arriba y abajo */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 460px;grid-template-rows:auto 1fr;grid-template-areas:"intro card" "incl card";column-gap:64px;row-gap:32px;align-items:stretch;padding-top:48px;padding-bottom:56px}
+.hero-l{grid-area:intro;gap:22px}
+.hero h1{font-size:58px}
+.hero .micro{margin-top:-6px}
+.hero .msg:empty{margin-top:-22px}
+.hero-r{grid-area:card;gap:0}
+.hero .sheet{flex:1;width:100%;display:flex;flex-direction:column}
+.panes{display:grid;flex:1}
+.panes>.sh-b{grid-area:1/1}
+.panes>.sh-b[hidden]{display:flex;visibility:hidden}
+.hero .cap{max-width:none;text-align:left;padding:12px 20px;border-top:1px solid var(--line);background:var(--card);font-size:12px}
+.incl{grid-area:incl;align-self:end;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.incl li{border:1px solid var(--line);border-radius:14px;background:var(--cream);padding:16px 18px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;align-content:start;align-items:baseline}
+.incl small{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--ocre)}
+.incl b{font-size:17px}
+.incl span{grid-column:1/-1;font-size:14px;line-height:1.45;color:var(--body)}
+.hero .inputs label{justify-content:space-between}
+.band-c.how .wrap{padding-top:48px;padding-bottom:48px}
+.band-c.how+.about .wrap{padding-top:56px}
+@media (max-width:1240px){.hero .wrap{grid-template-columns:minmax(0,1fr) 420px;column-gap:40px}.hero h1{font-size:46px}.hero .lead{font-size:18px}.hero-l{gap:18px}.incl li{padding:12px 14px}}
+@media (max-width:1040px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"intro" "card" "incl";row-gap:32px;padding-top:32px;padding-bottom:40px}
+  .hero-r{width:100%;max-width:520px;justify-self:center}.hero h1{font-size:52px}
+}
+@media (max-width:860px){.hero h1{font-size:37px}}
+@media (max-width:480px){.incl{grid-template-columns:1fr}}
