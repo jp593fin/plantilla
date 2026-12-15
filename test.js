@@ -1,5 +1,5 @@
 /* Test de perfil (5 preguntas). Sin datos externos ni cifras de mercado.
-   Reparto por perfil: mantener igual que sheet.js y que la hoja «Perfiles» del Excel. */
+   Reparto por perfil: mantener igual que sheet.js y que la hoja «Plan» del Excel. */
 (function () {
   var PF = {
     Conservador: { p: [75, 10, 15], years: 5,
@@ -155,7 +155,7 @@
         if (em) { em.scrollIntoView({ behavior: 'smooth', block: 'center' }); em.focus({ preventScroll: true }); }
       });
     } else {
-      panel.appendChild(el('p', 'tm-n', 'Al abrir la plantilla, elige «' + r.name + '» en la celda Perfil de la hoja Mi Plan.'));
+      panel.appendChild(el('p', 'tm-n', 'Al abrir la plantilla, elige «' + r.name + '» en Estrategia, en la hoja Plan.'));
       cta = el('button', 'tm-cta', 'Listo'); cta.type = 'button'; cta.addEventListener('click', close);
     }
     panel.appendChild(cta);

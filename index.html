@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plantilla gratis: arma tu portafolio de 3 ETFs · Juan Votruba</title>
-<meta name="description" content="Plantilla gratis en Excel: elige tu perfil, ve cuánto comprar de cada ETF y cómo rebalancear.">
+<meta name="description" content="Plantilla gratis en Excel: elige tu perfil, ve cuánto comprar de cada ETF, registra tus compras y proyecta tu meta.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Plantilla gratis: arma tu portafolio de 3 ETFs">
-<meta property="og:description" content="Excel gratis: elige tu perfil, ve cuánto comprar de cada ETF y cómo rebalancear.">
+<meta property="og:description" content="Excel gratis: elige tu perfil, ve cuánto comprar de cada ETF, registra tus compras y proyecta tu meta.">
 <meta property="og:url" content="https://plantilla.juanvotruba.com/">
 <meta property="og:image" content="https://plantilla.juanvotruba.com/avatar.png">
 <link rel="icon" href="avatar.png">
@@ -37,7 +37,7 @@ addEventListener('pageshow',function(){var n=performance.getEntriesByType('navig
 <div class="hero-l">
 <div class="eyebrow">Plantilla gratis en Excel</div>
 <h1>Arma tu portafolio de 3 ETFs en 5 minutos.</h1>
-<p class="lead">Elige tu perfil, escribe tu aporte mensual y mira cuánto va a cada fondo y cómo rebalancear, sin vender.</p>
+<p class="lead">Elige tu perfil, escribe tu aporte mensual y mira cuánto comprar de cada fondo sin vender. Después registra tus compras y sigue tu avance.</p>
 <form class="signup" data-kit action="https://app.kit.com/forms/10194092/subscriptions" method="post">
 <label class="sr" for="email-hero">Tu email</label>
 <input id="email-hero" type="email" name="email_address" placeholder="tu@email.com" autocomplete="email" required>
@@ -48,15 +48,15 @@ addEventListener('pageshow',function(){var n=performance.getEntriesByType('navig
 </div>
 
 <ul class="incl">
-<li><small>01</small><b>Mi Plan</b><span>Elige tu perfil y mira cuánto va a cada fondo cada mes.</span></li>
-<li><small>02</small><b>Perfiles</b><span>Conservador, moderado y agresivo, con porcentajes y costos.</span></li>
-<li><small>03</small><b>Proyección</b><span>Tres escenarios año por año, con gráfico.</span></li>
-<li><small>04</small><b>Rebalanceo</b><span>A qué fondo dirigir tu próximo aporte, sin vender.</span></li>
+<li><small>01</small><b>Plan</b><span>Capital, aporte, plazo, meta y tu perfil.</span></li>
+<li><small>02</small><b>Invertir</b><span>Cuánto comprar de cada fondo, con o sin fracciones.</span></li>
+<li><small>03</small><b>Portafolio</b><span>Registra tus operaciones y mira pesos y resultado.</span></li>
+<li><small>04</small><b>Futuro</b><span>Tres escenarios, con costos y retención sobre dividendos.</span></li>
 </ul>
 
 <div class="hero-r">
 <div class="sheet" id="sheet">
-<div class="tabs" role="tablist"><button class="on" data-t="plan" role="tab">Mi Plan</button><button data-t="perf" role="tab">Perfiles</button><button data-t="proy" role="tab">Proyección</button><button data-t="reb" role="tab">Rebalanceo</button></div>
+<div class="tabs" role="tablist"><button class="on" data-t="plan" role="tab">Plan</button><button data-t="perf" role="tab">Perfiles</button><button data-t="proy" role="tab">Futuro</button><button data-t="reb" role="tab">Invertir</button></div>
 
 <div class="panes">
 <div class="sh-b" data-p="plan">
@@ -65,8 +65,8 @@ addEventListener('pageshow',function(){var n=performance.getEntriesByType('navig
 <div class="inputs">
 <label><span>Capital inicial</span><div class="f"><i>$</i><input id="i-cap" type="number" min="0" step="100" value="1000" inputmode="numeric"></div></label>
 <label><span>Aporte mensual</span><div class="f"><i>$</i><input id="i-ap" type="number" min="0" step="50" value="300" inputmode="numeric"></div></label>
-<label><span>Años (1 a 30)</span><div class="f"><input id="i-yr" type="number" min="1" max="30" step="1" value="20" inputmode="numeric"></div></label>
-<label><span>Retorno anual (supuesto)</span><div class="f"><input id="i-rt" type="number" min="0" max="30" step="0.5" value="7" inputmode="decimal"><i>%</i></div></label>
+<label><span>Años (1 a 40)</span><div class="f"><input id="i-yr" type="number" min="1" max="40" step="1" value="20" inputmode="numeric"></div></label>
+<label><span>Retorno antes de costos</span><div class="f"><input id="i-rt" type="number" min="0" max="30" step="0.5" value="7" inputmode="decimal"><i>%</i></div></label>
 </div>
 <table class="alloc"><thead><tr><th>Área · ETF</th><th>%</th><th>Cada mes</th><th>Hoy</th></tr></thead>
 <tbody id="alloc"></tbody>
@@ -86,18 +86,19 @@ addEventListener('pageshow',function(){var n=performance.getEntriesByType('navig
 </div>
 
 <div class="sh-b" data-p="proy" hidden>
+<div class="chips" id="wh" role="group" aria-label="Retención sobre dividendos"><button data-wh="30" class="on">Retención 30%</button><button data-wh="15">15%</button><button data-wh="10">10%</button></div>
 <div class="out one"><div><span>Total aportado en <i id="p-yr2"></i> años</span><b id="o-ap"></b></div></div>
-<table class="alloc"><thead><tr><th>Escenario</th><th>Retorno</th><th>Valor al año <span id="p-yr"></span></th></tr></thead>
+<table class="alloc"><thead><tr><th>Escenario</th><th>Antes de costos</th><th>Saldo al año <span id="p-yr"></span></th></tr></thead>
 <tbody>
-<tr><td>Conservador</td><td id="p-r1"></td><td id="p-v1"></td></tr>
+<tr><td>Bajo</td><td id="p-r1"></td><td id="p-v1"></td></tr>
 <tr><td><b>Base</b></td><td id="p-r2"></td><td id="p-v2"></td></tr>
-<tr><td>Optimista</td><td id="p-r3"></td><td id="p-v3"></td></tr>
+<tr><td>Alto</td><td id="p-r3"></td><td id="p-v3"></td></tr>
 </tbody></table>
-<div class="fine">Con los datos de «Mi Plan». Aportes al final de cada mes y retorno constante; no incluye impuestos ni comisiones. La realidad varía cada año.</div>
+<div class="fine">Con los datos de «Plan». Descuenta costos de los fondos y retención sobre dividendos (30% Ecuador, 15% España, 10% México; verifica la tuya). Rendimientos por dividendo: VOO 1.06%, QQQM 0.51%, SCHD 2.98% (emisores, nov-dic 2026). No incluye otros impuestos ni transferencias. Es un supuesto, no una promesa.</div>
 </div>
 
 <div class="sh-b" data-p="reb" hidden>
-<div class="fine" style="margin:0">Ejemplo: perfil Moderado, aporte nuevo de $300. Escribes cuánto vale hoy cada fondo y la hoja reparte tu aporte hacia lo que está por debajo del objetivo, sin vender nada.</div>
+<div class="fine" style="margin:0">Ejemplo: perfil Moderado, aporte nuevo de $300. Con tus compras registradas y precios al día, la hoja reparte tu aporte hacia lo que está por debajo del objetivo, sin vender nada.</div>
 <table class="alloc"><thead><tr><th>ETF</th><th>Hoy</th><th>Objetivo</th><th>Comprar</th></tr></thead>
 <tbody>
 <tr><td>VOO<small>Por encima: no le sumes por ahora</small></td><td>75%</td><td>60%</td><td>$0</td></tr>
@@ -106,7 +107,7 @@ addEventListener('pageshow',function(){var n=performance.getEntriesByType('navig
 </tbody></table>
 </div>
 </div>
-<div class="cap">Ejemplo interactivo de la hoja «Mi Plan». El retorno es un supuesto ilustrativo, no una promesa.</div>
+<div class="cap">Ejemplo interactivo de la plantilla. El retorno es un supuesto ilustrativo, no una promesa.</div>
 </div>
 </div>
 </div>
@@ -118,7 +119,7 @@ addEventListener('pageshow',function(){var n=performance.getEntriesByType('navig
 <div class="cards">
 <div class="cardx"><small>01</small><p>Escribe tu correo en el formulario.</p></div>
 <div class="cardx"><small>02</small><p>Abre el correo y pulsa el botón para confirmar.</p></div>
-<div class="cardx"><small>03</small><p>Descarga el Excel y empieza por la hoja «Mi Plan».</p></div>
+<div class="cardx"><small>03</small><p>Descarga el Excel y empieza por la hoja «Inicio». Adentro está el enlace al manual.</p></div>
 </div>
 </div>
 </section>
@@ -166,7 +167,7 @@ addEventListener('pageshow',function(){var n=performance.getEntriesByType('navig
 </footer>
 
 <script src="form.js?v=20261123d"></script>
-<script src="sheet.js?v=20261123d"></script>
-<script src="test.js?v=20261123d"></script>
+<script src="sheet.js?v=20261214d"></script>
+<script src="test.js?v=20261214d"></script>
 </body>
 </html>
